@@ -3,11 +3,9 @@ const BrandPartyPurchaseDiscount = require('../models/brandPartyPurchaseDiscount
 // Create a new brand party purchase discount entry
 exports.createBrandPartyPurchaseDiscount = async (req, res) => {
     try {
-        const data = req.body;
-        const result = await BrandPartyPurchaseDiscount.createBrandPartyPurchaseDiscount(data);
-        res.status(201).json({ status: 'success', data: result });
+         // Deprecating this
     } catch (error) {
-        console.error('Error creating brand party purchase discount:', error);
+        console.log('Error creating brand party purchase discount:', error);
         res.status(500).json({ status: 'error', message: error.message });
     }
 };
@@ -19,7 +17,7 @@ exports.getBrandPartyPurchaseDiscounts = async (req, res) => {
         res.status(200).json({ status: 'success', data: discounts });
     } catch (error) {
         console.error('Error fetching brand party purchase discounts:', error);
-        res.status(500).json({ status: 'error', message: error.message });
+        res.status(400).json({ status: 'error', message: error.message });
     }
 };
 
@@ -27,7 +25,7 @@ exports.getBrandPartyPurchaseDiscounts = async (req, res) => {
 exports.getBrandPartyPurchaseDiscountById = async (req, res) => {
     try {
         const id = req.params.id;
-        const discount = await BrandPartyPurchaseDiscount.getBrandPartyPurchaseDiscountById(id);
+        const discount = 1000;
         if (!discount) {
             return res.status(404).json({ status: 'error', message: 'Discount not found' });
         }
@@ -68,3 +66,4 @@ exports.deleteBrandPartyPurchaseDiscount = async (req, res) => {
         res.status(500).json({ status: 'error', message: error.message });
     }
 };
+
